@@ -885,65 +885,227 @@
             transform: translateY(-2px);
         }
 
-        @media (max-width: 600px) {
+        @media (max-width: 768px) {
             .container {
-                padding: 20px;
+                padding: 15px;
+                max-width: 100%;
+            }
+
+            .hero-carousel {
+                height: 150px;
+                margin-bottom: 20px;
+            }
+
+            .hero-image {
+                font-size: 60px;
+            }
+
+            .hero-name {
+                font-size: 14px;
             }
 
             .title {
-                font-size: 2em;
-            }
-
-            .question {
-                font-size: 1em;
-            }
-
-            .question-modal {
-                padding: 30px;
-            }
-
-            .question-modal .modal-question {
-                font-size: 1.3em;
-            }
-
-            .begin-game-content {
-                padding: 30px;
-                margin: 20px;
-            }
-
-            .begin-game-content h2 {
                 font-size: 1.8em;
             }
 
+            .subtitle {
+                font-size: 0.95em;
+            }
+
+            .info-box {
+                font-size: 0.9em;
+                padding: 12px;
+                margin-bottom: 15px;
+            }
+
+            .question-area {
+                padding: 15px;
+                margin-bottom: 20px;
+            }
+
+            .question {
+                font-size: 0.95em;
+                margin-bottom: 15px;
+            }
+
+            .answer-buttons {
+                gap: 10px;
+                flex-wrap: wrap;
+            }
+
+            button {
+                padding: 10px 15px;
+                font-size: 0.9em;
+            }
+
+            .bingo-header-letter {
+                font-size: 1.2em;
+                padding: 8px;
+            }
+
+            .bingo-square {
+                font-size: 0.75em;
+                padding: 5px;
+                border: 2px solid #ddd;
+            }
+
+            .bingo-grid-container {
+                margin-bottom: 20px;
+            }
+
+            .controls {
+                gap: 8px;
+                flex-wrap: wrap;
+            }
+
+            .question-modal {
+                padding: 20px;
+                max-width: 90vw;
+            }
+
+            .question-modal .modal-question {
+                font-size: 1.1em;
+            }
+
+            .question-modal .modal-letter {
+                font-size: 2.5em;
+            }
+
+            .begin-game-content {
+                padding: 20px;
+                margin: 10px;
+                max-width: 95vw;
+            }
+
+            .begin-game-content h2 {
+                font-size: 1.6em;
+            }
+
             .begin-game-btn.start {
-                padding: 15px 30px;
-                font-size: 1em;
+                padding: 12px 20px;
+                font-size: 0.95em;
+            }
+
+            .begin-game-btn.back {
+                padding: 12px 20px;
+                font-size: 0.9em;
             }
 
             .difficulty-display {
-                font-size: 1em;
+                font-size: 0.95em;
             }
 
             .begin-game-button-container {
                 flex-direction: column;
+                gap: 10px;
             }
 
             .begin-game-btn.start {
                 max-width: 100%;
             }
 
+            .begin-game-leaderboard h3 {
+                font-size: 1.1em;
+            }
+
+            .small-leaderboard-table {
+                font-size: 0.8em;
+            }
+
             .leaderboard-content {
-                padding: 30px;
+                padding: 20px;
+                max-width: 95vw;
+            }
+
+            .leaderboard-content h2 {
+                font-size: 1.6em;
             }
 
             .leaderboard-table th, .leaderboard-table td {
-                padding: 8px;
-                font-size: 0.9em;
+                padding: 6px;
+                font-size: 0.8em;
             }
 
             .small-leaderboard-table th, .small-leaderboard-table td {
-                padding: 8px;
+                padding: 6px;
+                font-size: 0.75em;
+            }
+
+            .certificate {
+                padding: 30px;
+                max-width: 95vw;
+            }
+
+            .certificate-header {
+                font-size: 1.8em;
+            }
+
+            .certificate-player-name {
+                font-size: 2em;
+            }
+
+            .certificate-stats {
+                grid-template-columns: 1fr;
+                gap: 10px;
+                padding: 15px;
+            }
+
+            .certificate-text {
+                font-size: 1em;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .container {
+                padding: 10px;
+            }
+
+            .hero-carousel {
+                height: 120px;
+                margin-bottom: 15px;
+            }
+
+            .hero-image {
+                font-size: 50px;
+            }
+
+            .title {
+                font-size: 1.5em;
+            }
+
+            .bingo-header-letter {
+                font-size: 1em;
+                padding: 6px;
+            }
+
+            .bingo-square {
+                font-size: 0.65em;
+                padding: 3px;
+            }
+
+            button {
+                padding: 8px 12px;
                 font-size: 0.85em;
+            }
+
+            .question {
+                font-size: 0.9em;
+            }
+
+            .controls {
+                gap: 6px;
+            }
+
+            .begin-game-content {
+                padding: 15px;
+            }
+
+            .begin-game-content h2 {
+                font-size: 1.4em;
+            }
+
+            .certificate-stats {
+                grid-template-columns: 1fr;
             }
         }
     </style>
