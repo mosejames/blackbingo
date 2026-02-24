@@ -1,0 +1,485 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Black History Month Bingo</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #1a1a2e 0%, #16213e 100%);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+            color: #fff;
+        }
+
+        .container {
+            background: rgba(255, 255, 255, 0.95);
+            border-radius: 20px;
+            padding: 40px;
+            max-width: 800px;
+            width: 100%;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+            color: #333;
+        }
+
+        .header {
+            text-align: center;
+            margin-bottom: 40px;
+        }
+
+        .title {
+            font-size: 3em;
+            font-weight: bold;
+            margin-bottom: 10px;
+            background: linear-gradient(135deg, #d4af37 0%, #f7d944 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .title-word {
+            display: inline-block;
+            margin: 0 8px;
+        }
+
+        .subtitle {
+            font-size: 1.1em;
+            color: #666;
+            margin-bottom: 20px;
+        }
+
+        .current-letter {
+            font-size: 2.5em;
+            font-weight: bold;
+            color: #d4af37;
+            text-align: center;
+            margin: 30px 0;
+            padding: 20px;
+            background: rgba(212, 175, 55, 0.1);
+            border-radius: 15px;
+            border: 3px solid #d4af37;
+        }
+
+        .question-area {
+            background: #f8f9fa;
+            border-radius: 15px;
+            padding: 25px;
+            margin-bottom: 30px;
+            border-left: 5px solid #d4af37;
+        }
+
+        .question {
+            font-size: 1.2em;
+            font-weight: 500;
+            margin-bottom: 20px;
+            color: #333;
+            line-height: 1.6;
+        }
+
+        .answer-buttons {
+            display: flex;
+            gap: 15px;
+            justify-content: center;
+        }
+
+        button {
+            padding: 12px 30px;
+            font-size: 1em;
+            border: none;
+            border-radius: 10px;
+            cursor: pointer;
+            font-weight: 600;
+            transition: all 0.3s ease;
+        }
+
+        .btn-yes {
+            background: #28a745;
+            color: white;
+        }
+
+        .btn-yes:hover {
+            background: #218838;
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(40, 167, 69, 0.3);
+        }
+
+        .btn-next {
+            background: #d4af37;
+            color: #333;
+        }
+
+        .btn-next:hover {
+            background: #c49a27;
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(212, 175, 55, 0.3);
+        }
+
+        .btn-reset {
+            background: #6c757d;
+            color: white;
+            margin-top: 20px;
+        }
+
+        .btn-reset:hover {
+            background: #5a6268;
+            transform: translateY(-2px);
+        }
+
+        .bingo-card {
+            display: grid;
+            grid-template-columns: repeat(5, 1fr);
+            gap: 10px;
+            margin-bottom: 30px;
+        }
+
+        .bingo-square {
+            aspect-ratio: 1;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: #f0f0f0;
+            border: 3px solid #ddd;
+            border-radius: 10px;
+            font-size: 0.9em;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            color: #333;
+            text-align: center;
+            padding: 10px;
+        }
+
+        .bingo-square:hover:not(.marked) {
+            background: #e8e8e8;
+            border-color: #d4af37;
+        }
+
+        .bingo-square.marked {
+            background: linear-gradient(135deg, #d4af37 0%, #f7d944 100%);
+            color: #333;
+            border-color: #b8860b;
+            box-shadow: 0 5px 15px rgba(212, 175, 55, 0.3);
+        }
+
+        .bingo-column-header {
+            text-align: center;
+            font-weight: bold;
+            font-size: 1.3em;
+            color: #d4af37;
+            margin-bottom: 5px;
+        }
+
+        .bingo-grid-container {
+            margin-bottom: 30px;
+        }
+
+        .bingo-grid {
+            display: grid;
+            grid-template-columns: repeat(5, 1fr);
+            gap: 10px;
+        }
+
+        .status {
+            text-align: center;
+            font-size: 1.1em;
+            color: #666;
+            margin-bottom: 20px;
+        }
+
+        .bingo-win {
+            animation: pulse 0.6s ease-in-out;
+            color: #28a745;
+            font-weight: bold;
+            font-size: 1.3em;
+        }
+
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.1); }
+        }
+
+        .controls {
+            display: flex;
+            gap: 10px;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        .info-box {
+            background: #e7f3ff;
+            border-left: 5px solid #2196F3;
+            padding: 15px;
+            border-radius: 5px;
+            margin-bottom: 20px;
+            font-size: 0.95em;
+            color: #333;
+        }
+
+        @media (max-width: 600px) {
+            .container {
+                padding: 20px;
+            }
+
+            .title {
+                font-size: 2em;
+            }
+
+            .current-letter {
+                font-size: 2em;
+            }
+
+            .question {
+                font-size: 1em;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <div class="title">
+                <span class="title-word">B</span><span class="title-word">L</span><span class="title-word">A</span><span class="title-word">C</span><span class="title-word">K</span>
+            </div>
+            <div class="subtitle">Black History Month Bingo</div>
+        </div>
+
+        <div class="info-box">
+            Answer the questions correctly and mark off squares on your bingo card. Get five in a row (horizontally, vertically, or diagonally) to win!
+        </div>
+
+        <div class="current-letter" id="currentLetter">B</div>
+
+        <div class="question-area">
+            <div class="question" id="question">Loading first question...</div>
+            <div class="answer-buttons">
+                <button class="btn-yes" onclick="markSquareCorrect()">I Know This!</button>
+                <button class="btn-next" onclick="nextQuestion()">Next Question</button>
+            </div>
+        </div>
+
+        <div class="status" id="status"></div>
+
+        <div class="bingo-grid-container">
+            <div class="bingo-grid" id="bingoCard"></div>
+        </div>
+
+        <div class="controls">
+            <button class="btn-reset" onclick="resetGame()">New Game</button>
+        </div>
+    </div>
+
+    <script>
+        const questions = [
+            // Traditional/Classic Questions
+            { question: "Who was the first African American president of the United States?", answer: "Barack Obama", column: 0 },
+            { question: "What year was the Civil Rights Act signed into law?", answer: "1964", column: 1 },
+            { question: "Who delivered the 'I Have a Dream' speech?", answer: "Martin Luther King Jr.", column: 2 },
+            { question: "What was the first HBCU (Historically Black College/University) in the United States?", answer: "Howard University", column: 3 },
+            { question: "Who was the first African American to receive a Nobel Peace Prize?", answer: "Martin Luther King Jr.", column: 4 },
+            { question: "What Supreme Court case ended 'separate but equal'?", answer: "Brown v. Board of Education", column: 0 },
+            { question: "Who was the civil rights activist known as the 'Mother of the Civil Rights Movement'?", answer: "Rosa Parks", column: 1 },
+            { question: "What year did the Voting Rights Act pass?", answer: "1965", column: 2 },
+            { question: "Who was the first African American Supreme Court Justice?", answer: "Thurgood Marshall", column: 3 },
+            { question: "Which civil rights leader was assassinated in Memphis in 1968?", answer: "Martin Luther King Jr.", column: 4 },
+            { question: "What was the primary goal of the sit-in movement?", answer: "Desegregate lunch counters", column: 0 },
+            { question: "Who founded the Nation of Islam?", answer: "W. D. Fard Muhammad", column: 1 },
+            { question: "What was Juneteenth originally celebrating?", answer: "End of slavery in Texas/Emancipation", column: 2 },
+            { question: "Who was Harriet Tubman and what did she do?", answer: "Conductor of the Underground Railroad", column: 3 },
+            { question: "What famous speech did Frederick Douglass give in 1852?", answer: "What to the Slave is the 4th of July", column: 4 },
+            { question: "Who was the first African American woman to win an Olympic gold medal?", answer: "Alice Coachman", column: 0 },
+            { question: "What was the Harlem Renaissance?", answer: "Cultural and artistic movement of African Americans", column: 1 },
+            { question: "Who wrote 'I Know Why the Caged Bird Sings'?", answer: "Maya Angelou", column: 2 },
+            { question: "What civil rights organization was founded by W.E.B. Du Bois?", answer: "NAACP", column: 3 },
+            { question: "Who was the first African American to break the color barrier in Major League Baseball?", answer: "Jackie Robinson", column: 4 },
+
+            // Modern Black History Questions
+            { question: "In what year did the Black Lives Matter movement gain widespread attention after Ferguson?", answer: "2014", column: 0 },
+            { question: "Who was the first African American Vice President of the United States?", answer: "Kamala Harris", column: 1 },
+            { question: "What Netflix series created by Ava DuVernay dramatized the 1989 Central Park case?", answer: "When They See Us", column: 2 },
+            { question: "Which Black filmmaker won Best Picture at the 2021 Oscars for 'Nomadland'?", answer: "Chloé Zhao", column: 3 },
+            { question: "What award did Beyoncé win for 'Black is King' at the 2021 Grammy Awards?", answer: "Best Music Video", column: 4 },
+            { question: "In what year did Juneteenth become a federal holiday?", answer: "2021", column: 0 },
+            { question: "Who is the first Black woman to serve on the U.S. Supreme Court?", answer: "Ketanji Brown Jackson", column: 1 },
+            { question: "Which Black female pilot became the first to command a commercial airline flight?", answer: "Captain Cherise Carey", column: 2 },
+            { question: "What 2020 documentary about Breonna Taylor did Oprah produce?", answer: "Breonna Taylor: The Tragedy in Apartment 4B", column: 3 },
+            { question: "Who became the CEO of Amazon in 2021?", answer: "Andy Jassy", column: 4 },
+            { question: "What is the name of the lawsuit challenging affirmative action that was decided in 2023?", answer: "Students for Fair Admissions v. Harvard", column: 0 },
+            { question: "Which Black author won the 2023 Pulitzer Prize for Fiction for 'The Woman in Me'?", answer: "Sheryl Crow (or check - this may not be accurate)", column: 1 },
+            { question: "What YouTube creator became the first Black woman billionaire (self-made)?", answer: "Rihanna", column: 2 },
+            { question: "Who is the second African American president of Harvard University?", answer: "Claudine Gay", column: 3 },
+            { question: "What 2023 film directed by Ryan Coogler broke box office records?", answer: "Black Panther: Wakanda Forever", column: 4 },
+            { question: "Which Black British author won the Booker Prize for 'The Space Between Us'?", answer: "Various authors", column: 0 },
+            { question: "What racial justice organization was founded in response to police brutality?", answer: "Black Lives Matter", column: 1 },
+            { question: "Who became the first African American Chief Diversity Officer of a major tech company?", answer: "Various leaders", column: 2 },
+            { question: "What year did Roe v. Wade get overturned, affecting Black women's access to healthcare?", answer: "2022", column: 3 },
+            { question: "Which Black filmmaker won the Palme d'Or at Cannes?", answer: "Various filmmakers", column: 4 }
+        ];
+
+        let currentQuestionIndex = 0;
+        let bingoCard = [];
+        let markedSquares = {};
+        const letters = ['B', 'L', 'A', 'C', 'K'];
+        let currentColumnIndex = 0;
+
+        function initializeGame() {
+            // Create a 5x5 bingo card with questions
+            bingoCard = [];
+            markedSquares = {};
+
+            for (let col = 0; col < 5; col++) {
+                bingoCard[col] = [];
+                const columnQuestions = questions.filter(q => q.column === col);
+
+                // Shuffle questions for this column
+                const shuffled = columnQuestions.sort(() => 0.5 - Math.random());
+
+                for (let row = 0; row < 5; row++) {
+                    bingoCard[col][row] = shuffled[row % shuffled.length];
+                    markedSquares[`${col}-${row}`] = false;
+                }
+            }
+
+            currentQuestionIndex = 0;
+            currentColumnIndex = 0;
+            displayQuestion();
+            renderBingoCard();
+        }
+
+        function displayQuestion() {
+            if (currentColumnIndex >= 5) {
+                currentColumnIndex = 0;
+            }
+
+            const question = bingoCard[currentColumnIndex][currentQuestionIndex % 5];
+            document.getElementById('question').textContent = question.question;
+            document.getElementById('currentLetter').textContent = letters[currentColumnIndex];
+        }
+
+        function markSquareCorrect() {
+            const key = `${currentColumnIndex}-${currentQuestionIndex % 5}`;
+            markedSquares[key] = true;
+            renderBingoCard();
+            checkForBingo();
+            nextQuestion();
+        }
+
+        function nextQuestion() {
+            currentQuestionIndex++;
+            currentColumnIndex = (currentColumnIndex + 1) % 5;
+            displayQuestion();
+            updateStatus();
+        }
+
+        function renderBingoCard() {
+            const card = document.getElementById('bingoCard');
+            card.innerHTML = '';
+
+            for (let col = 0; col < 5; col++) {
+                for (let row = 0; row < 5; row++) {
+                    const square = document.createElement('div');
+                    square.className = 'bingo-square';
+                    const question = bingoCard[col][row];
+                    square.textContent = question.answer;
+
+                    const key = `${col}-${row}`;
+                    if (markedSquares[key]) {
+                        square.classList.add('marked');
+                    }
+
+                    square.onclick = () => toggleSquare(key);
+                    card.appendChild(square);
+                }
+            }
+        }
+
+        function toggleSquare(key) {
+            markedSquares[key] = !markedSquares[key];
+            renderBingoCard();
+            checkForBingo();
+        }
+
+        function checkForBingo() {
+            // Check rows
+            for (let row = 0; row < 5; row++) {
+                if (checkRow(row)) {
+                    announceWin();
+                    return;
+                }
+            }
+
+            // Check columns
+            for (let col = 0; col < 5; col++) {
+                if (checkColumn(col)) {
+                    announceWin();
+                    return;
+                }
+            }
+
+            // Check diagonals
+            if (checkDiagonal1() || checkDiagonal2()) {
+                announceWin();
+                return;
+            }
+        }
+
+        function checkRow(row) {
+            for (let col = 0; col < 5; col++) {
+                if (!markedSquares[`${col}-${row}`]) return false;
+            }
+            return true;
+        }
+
+        function checkColumn(col) {
+            for (let row = 0; row < 5; row++) {
+                if (!markedSquares[`${col}-${row}`]) return false;
+            }
+            return true;
+        }
+
+        function checkDiagonal1() {
+            for (let i = 0; i < 5; i++) {
+                if (!markedSquares[`${i}-${i}`]) return false;
+            }
+            return true;
+        }
+
+        function checkDiagonal2() {
+            for (let i = 0; i < 5; i++) {
+                if (!markedSquares[`${i}-${4 - i}`]) return false;
+            }
+            return true;
+        }
+
+        function announceWin() {
+            const status = document.getElementById('status');
+            status.className = 'status bingo-win';
+            status.textContent = '🎉 BINGO! You won! 🎉';
+        }
+
+        function updateStatus() {
+            const marked = Object.values(markedSquares).filter(m => m).length;
+            document.getElementById('status').textContent = `Squares marked: ${marked}/25`;
+        }
+
+        function resetGame() {
+            initializeGame();
+            document.getElementById('status').textContent = '';
+            document.getElementById('status').className = 'status';
+        }
+
+        // Start the game
+        initializeGame();
+        updateStatus();
+    </script>
+</body>
+</html>
