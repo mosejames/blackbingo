@@ -13,7 +13,7 @@
 
         body {
             font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-            background: linear-gradient(135deg, #1a1a2e 0%, #16213e 100%);
+            background: linear-gradient(135deg, #1a1a1a 0%, #2d2d2d 100%);
             min-height: 100vh;
             display: flex;
             justify-content: center;
@@ -23,25 +23,63 @@
         }
 
         .container {
-            background: rgba(255, 255, 255, 0.95);
+            background: rgba(255, 255, 255, 0.97);
             border-radius: 20px;
             padding: 40px;
-            max-width: 800px;
+            max-width: 900px;
             width: 100%;
-            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.5);
             color: #333;
+        }
+
+        .hero-carousel {
+            width: 100%;
+            height: 250px;
+            background: linear-gradient(135deg, #DC143C 0%, #00A651 100%);
+            border-radius: 15px;
+            margin-bottom: 30px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+            position: relative;
+        }
+
+        .hero-image {
+            font-size: 120px;
+            text-align: center;
+            animation: fadeInOut 4s infinite;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            gap: 10px;
+        }
+
+        .hero-name {
+            font-size: 18px;
+            font-weight: bold;
+            color: white;
+        }
+
+        @keyframes fadeInOut {
+            0% { opacity: 0; }
+            10% { opacity: 1; }
+            90% { opacity: 1; }
+            100% { opacity: 0; }
         }
 
         .header {
             text-align: center;
-            margin-bottom: 40px;
+            margin-bottom: 30px;
         }
 
         .title {
             font-size: 3em;
             font-weight: bold;
             margin-bottom: 10px;
-            background: linear-gradient(135deg, #d4af37 0%, #f7d944 100%);
+            background: linear-gradient(135deg, #DC143C 0%, #00A651 100%);
             -webkit-background-clip: text;
             -webkit-text-fill-color: transparent;
             background-clip: text;
@@ -54,35 +92,35 @@
 
         .subtitle {
             font-size: 1.1em;
-            color: #666;
+            color: #555;
             margin-bottom: 20px;
         }
 
         .current-letter {
             font-size: 2.5em;
             font-weight: bold;
-            color: #d4af37;
+            color: #ffffff;
             text-align: center;
             margin: 30px 0;
             padding: 20px;
-            background: rgba(212, 175, 55, 0.1);
+            background: linear-gradient(135deg, #DC143C 0%, #00A651 100%);
             border-radius: 15px;
-            border: 3px solid #d4af37;
+            border: 3px solid #FFD700;
         }
 
         .question-area {
-            background: #f8f9fa;
+            background: #000000;
             border-radius: 15px;
             padding: 25px;
             margin-bottom: 30px;
-            border-left: 5px solid #d4af37;
+            border-left: 5px solid #FFD700;
         }
 
         .question {
-            font-size: 1.2em;
-            font-weight: 500;
+            font-size: 1.3em;
+            font-weight: 600;
             margin-bottom: 20px;
-            color: #333;
+            color: #ffffff;
             line-height: 1.6;
         }
 
@@ -114,14 +152,14 @@
         }
 
         .btn-next {
-            background: #d4af37;
-            color: #333;
+            background: #FFD700;
+            color: #000;
         }
 
         .btn-next:hover {
-            background: #c49a27;
+            background: #FFC700;
             transform: translateY(-2px);
-            box-shadow: 0 5px 15px rgba(212, 175, 55, 0.3);
+            box-shadow: 0 5px 15px rgba(255, 215, 0, 0.4);
         }
 
         .btn-reset {
@@ -159,16 +197,33 @@
             padding: 10px;
         }
 
-        .bingo-square:hover:not(.marked) {
+        .bingo-square:hover:not(.marked):not(.wrong-answer):not(.free-space) {
             background: #e8e8e8;
-            border-color: #d4af37;
+            border-color: #DC143C;
         }
 
         .bingo-square.marked {
-            background: linear-gradient(135deg, #d4af37 0%, #f7d944 100%);
-            color: #333;
-            border-color: #b8860b;
-            box-shadow: 0 5px 15px rgba(212, 175, 55, 0.3);
+            background: linear-gradient(135deg, #00A651 0%, #32CD32 100%);
+            color: #ffffff;
+            border-color: #006b2f;
+            box-shadow: 0 5px 15px rgba(0, 166, 81, 0.4);
+            font-weight: bold;
+        }
+
+        .bingo-square.free-space {
+            background: linear-gradient(135deg, #FFD700 0%, #FFC700 100%);
+            color: #000000;
+            border-color: #FF8C00;
+            box-shadow: 0 5px 15px rgba(255, 215, 0, 0.4);
+            font-weight: bold;
+            font-size: 1.2em;
+        }
+
+        .bingo-square.wrong-answer {
+            background: #ffcdd2;
+            color: #c62828;
+            border-color: #c62828;
+            box-shadow: 0 5px 15px rgba(198, 40, 40, 0.3);
         }
 
         .bingo-column-header {
@@ -183,10 +238,30 @@
             margin-bottom: 30px;
         }
 
+        .bingo-headers {
+            display: grid;
+            grid-template-columns: repeat(5, 1fr);
+            gap: 10px;
+            margin-bottom: 0px;
+        }
+
+        .bingo-header-letter {
+            text-align: center;
+            font-weight: bold;
+            font-size: 1.5em;
+            color: #ffffff;
+            padding: 10px;
+            background: linear-gradient(135deg, #DC143C 0%, #00A651 100%);
+            border-radius: 10px;
+            border: 2px solid #FFD700;
+            box-sizing: border-box;
+        }
+
         .bingo-grid {
             display: grid;
             grid-template-columns: repeat(5, 1fr);
             gap: 10px;
+            margin-top: 10px;
         }
 
         .status {
@@ -216,13 +291,598 @@
         }
 
         .info-box {
-            background: #e7f3ff;
-            border-left: 5px solid #2196F3;
+            background: #fff3cd;
+            border-left: 5px solid #FFD700;
             padding: 15px;
             border-radius: 5px;
             margin-bottom: 20px;
             font-size: 0.95em;
             color: #333;
+        }
+
+        /* Question Modal Overlay */
+        .question-overlay {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.5);
+            z-index: 1000;
+            justify-content: center;
+            align-items: center;
+            animation: fadeIn 0.3s ease-in;
+            pointer-events: auto;
+        }
+
+        .question-overlay.show {
+            display: flex;
+        }
+
+        .question-overlay.show * {
+            pointer-events: auto;
+        }
+
+        body.overlay-active {
+            pointer-events: none;
+        }
+
+        body.overlay-active .question-overlay {
+            pointer-events: auto;
+        }
+
+        body.overlay-active .question-overlay * {
+            pointer-events: auto;
+        }
+
+        .question-modal {
+            background: #1a1a1a;
+            border: 3px solid #FFD700;
+            border-radius: 20px;
+            padding: 50px;
+            max-width: 700px;
+            text-align: center;
+            color: #ffffff;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.8);
+        }
+
+        .question-modal .modal-letter {
+            font-size: 4em;
+            font-weight: bold;
+            color: #FFD700;
+            margin-bottom: 20px;
+        }
+
+        .question-modal .modal-question {
+            font-size: 2em;
+            font-weight: 600;
+            line-height: 1.4;
+            margin-bottom: 30px;
+        }
+
+        .question-modal .modal-countdown {
+            font-size: 3em;
+            font-weight: bold;
+            color: #DC143C;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        /* Confetti */
+        .confetti {
+            position: fixed;
+            width: 10px;
+            height: 10px;
+            background: #FFD700;
+            pointer-events: none;
+            animation: fall 3s linear forwards;
+            z-index: 1001;
+        }
+
+        .confetti.red { background: #DC143C; }
+        .confetti.green { background: #00A651; }
+        .confetti.gold { background: #FFD700; }
+
+        @keyframes fall {
+            to {
+                transform: translateY(100vh) rotateZ(360deg);
+                opacity: 0;
+            }
+        }
+
+        /* Countdown Timer Display */
+        .countdown-display {
+            text-align: center;
+            font-size: 1.5em;
+            font-weight: bold;
+            color: #DC143C;
+            margin: 10px 0;
+            padding: 10px;
+            background: rgba(220, 20, 60, 0.1);
+            border-radius: 10px;
+        }
+
+        .bingo-square.winning {
+            background: linear-gradient(135deg, #FFD700 0%, #FFC700 100%);
+            color: #000000;
+            border-color: #FF8C00;
+            box-shadow: 0 0 30px rgba(255, 215, 0, 0.8);
+            animation: pulse 0.6s ease-in-out;
+        }
+
+        /* Difficulty Selection Modal */
+        .difficulty-modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.7);
+            z-index: 2000;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .difficulty-modal.show {
+            display: flex;
+        }
+
+        .difficulty-content {
+            background: rgba(255, 255, 255, 0.98);
+            border-radius: 20px;
+            padding: 50px;
+            text-align: center;
+            max-width: 500px;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.5);
+        }
+
+        .difficulty-content h2 {
+            font-size: 2.5em;
+            margin-bottom: 30px;
+            color: #000;
+            background: linear-gradient(135deg, #DC143C 0%, #00A651 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .difficulty-content p {
+            font-size: 1.1em;
+            color: #555;
+            margin-bottom: 40px;
+        }
+
+        .difficulty-buttons {
+            display: flex;
+            gap: 20px;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        .difficulty-btn {
+            padding: 15px 40px;
+            font-size: 1.1em;
+            border: none;
+            border-radius: 10px;
+            cursor: pointer;
+            font-weight: 600;
+            transition: all 0.3s ease;
+        }
+
+        .difficulty-btn.easy {
+            background: #00A651;
+            color: white;
+        }
+
+        .difficulty-btn.easy:hover {
+            background: #008a3f;
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(0, 166, 81, 0.4);
+        }
+
+        .difficulty-btn.hard {
+            background: #DC143C;
+            color: white;
+        }
+
+        .difficulty-btn.hard:hover {
+            background: #b01030;
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(220, 20, 60, 0.4);
+        }
+
+        /* Certificate */
+        .certificate-modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.8);
+            z-index: 3000;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .certificate-modal.show {
+            display: flex;
+        }
+
+        .certificate {
+            background: linear-gradient(135deg, #FFD700 0%, #FFC700 100%);
+            border: 5px solid #DC143C;
+            border-radius: 20px;
+            padding: 60px;
+            text-align: center;
+            max-width: 800px;
+            width: 90%;
+            box-shadow: 0 30px 80px rgba(0, 0, 0, 0.6);
+            animation: scaleIn 0.5s ease-in-out;
+        }
+
+        @keyframes scaleIn {
+            from { transform: scale(0.8); opacity: 0; }
+            to { transform: scale(1); opacity: 1; }
+        }
+
+        .certificate-header {
+            font-size: 2.5em;
+            font-weight: bold;
+            color: #DC143C;
+            margin-bottom: 20px;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+        }
+
+        .certificate-subtitle {
+            font-size: 1.3em;
+            color: #00A651;
+            margin-bottom: 40px;
+            font-style: italic;
+        }
+
+        .certificate-line {
+            border-top: 3px solid #DC143C;
+            width: 60%;
+            margin: 20px auto;
+        }
+
+        .certificate-player-name {
+            font-size: 3em;
+            font-weight: bold;
+            color: #333;
+            margin: 40px 0;
+            text-decoration: underline;
+            text-decoration-color: #00A651;
+            text-decoration-thickness: 3px;
+            text-underline-offset: 8px;
+        }
+
+        .certificate-text {
+            font-size: 1.2em;
+            color: #333;
+            margin: 20px 0;
+            line-height: 1.6;
+        }
+
+        .certificate-footer {
+            margin-top: 40px;
+            font-size: 0.9em;
+            color: #666;
+        }
+
+        .certificate-stats {
+            margin-top: 30px;
+            padding: 20px;
+            background: rgba(255, 255, 255, 0.5);
+            border-radius: 10px;
+            font-size: 0.95em;
+            color: #333;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 15px;
+            text-align: center;
+        }
+
+        .certificate-stat-item {
+            padding: 10px;
+        }
+
+        .certificate-stat-label {
+            font-size: 0.85em;
+            color: #666;
+            margin-bottom: 5px;
+        }
+
+        .certificate-stat-value {
+            font-size: 1.3em;
+            font-weight: bold;
+            color: #DC143C;
+        }
+
+        .certificate-buttons {
+            display: flex;
+            gap: 20px;
+            justify-content: center;
+            margin-top: 40px;
+            flex-wrap: wrap;
+        }
+
+        .certificate-btn {
+            padding: 15px 40px;
+            font-size: 1.1em;
+            border: none;
+            border-radius: 10px;
+            cursor: pointer;
+            font-weight: 600;
+            transition: all 0.3s ease;
+        }
+
+        .certificate-btn.play-again {
+            background: #00A651;
+            color: white;
+        }
+
+        .certificate-btn.play-again:hover {
+            background: #008a3f;
+            transform: translateY(-2px);
+        }
+
+        .certificate-btn.leaderboard {
+            background: #DC143C;
+            color: white;
+        }
+
+        .certificate-btn.leaderboard:hover {
+            background: #b01030;
+            transform: translateY(-2px);
+        }
+
+        /* Begin Game Modal */
+        .begin-game-modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.7);
+            z-index: 2000;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .begin-game-modal.show {
+            display: flex;
+        }
+
+        .begin-game-content {
+            background: rgba(255, 255, 255, 0.98);
+            border-radius: 20px;
+            padding: 50px;
+            text-align: center;
+            max-width: 700px;
+            max-height: 90vh;
+            overflow-y: auto;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.5);
+        }
+
+        .begin-game-content h2 {
+            font-size: 2.5em;
+            margin-bottom: 20px;
+            color: #000;
+            background: linear-gradient(135deg, #DC143C 0%, #00A651 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .difficulty-display {
+            font-size: 1.3em;
+            font-weight: 600;
+            color: #333;
+            margin-bottom: 30px;
+            padding: 20px;
+            background: linear-gradient(135deg, rgba(220, 20, 60, 0.1) 0%, rgba(0, 166, 81, 0.1) 100%);
+            border-radius: 10px;
+            border-left: 5px solid #FFD700;
+        }
+
+        .begin-game-leaderboard {
+            margin: 30px 0;
+            text-align: left;
+        }
+
+        .begin-game-leaderboard h3 {
+            font-size: 1.3em;
+            color: #000;
+            margin-bottom: 15px;
+            text-align: center;
+        }
+
+        .small-leaderboard-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-bottom: 20px;
+            font-size: 0.9em;
+        }
+
+        .small-leaderboard-table th {
+            background: linear-gradient(135deg, #DC143C 0%, #00A651 100%);
+            color: white;
+            padding: 10px;
+            text-align: left;
+            font-weight: bold;
+        }
+
+        .small-leaderboard-table td {
+            padding: 10px;
+            border-bottom: 1px solid #ddd;
+            text-align: left;
+        }
+
+        .small-leaderboard-table tr:nth-child(even) {
+            background: rgba(212, 175, 55, 0.1);
+        }
+
+        .no-games-message {
+            text-align: center;
+            color: #999;
+            padding: 20px;
+            font-style: italic;
+        }
+
+        .begin-game-button-container {
+            display: flex;
+            gap: 15px;
+            justify-content: center;
+            margin-top: 30px;
+            flex-wrap: wrap;
+        }
+
+        .begin-game-btn {
+            padding: 20px 50px;
+            font-size: 1.2em;
+            border: none;
+            border-radius: 10px;
+            cursor: pointer;
+            font-weight: 600;
+            transition: all 0.3s ease;
+        }
+
+        .begin-game-btn.start {
+            background: linear-gradient(135deg, #00A651 0%, #32CD32 100%);
+            color: white;
+            flex-grow: 1;
+            max-width: 300px;
+        }
+
+        .begin-game-btn.start:hover {
+            background: linear-gradient(135deg, #008a3f 0%, #2db82d 100%);
+            transform: translateY(-2px);
+            box-shadow: 0 5px 20px rgba(0, 166, 81, 0.5);
+        }
+
+        .begin-game-btn.back {
+            padding: 15px 30px;
+            background: #6c757d;
+            color: white;
+        }
+
+        .begin-game-btn.back:hover {
+            background: #5a6268;
+            transform: translateY(-2px);
+        }
+
+        /* Leaderboard */
+        .leaderboard-modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.7);
+            z-index: 2000;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .leaderboard-modal.show {
+            display: flex;
+        }
+
+        .leaderboard-content {
+            background: rgba(255, 255, 255, 0.98);
+            border-radius: 20px;
+            padding: 50px;
+            text-align: center;
+            max-width: 600px;
+            max-height: 80vh;
+            overflow-y: auto;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.5);
+        }
+
+        .leaderboard-content h2 {
+            font-size: 2.2em;
+            margin-bottom: 30px;
+            color: #000;
+            background: linear-gradient(135deg, #DC143C 0%, #00A651 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .leaderboard-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-bottom: 30px;
+        }
+
+        .leaderboard-table th {
+            background: linear-gradient(135deg, #DC143C 0%, #00A651 100%);
+            color: white;
+            padding: 12px;
+            text-align: left;
+            font-weight: bold;
+        }
+
+        .leaderboard-table td {
+            padding: 12px;
+            border-bottom: 1px solid #ddd;
+            text-align: left;
+        }
+
+        .leaderboard-table tr:nth-child(even) {
+            background: rgba(212, 175, 55, 0.1);
+        }
+
+        .leaderboard-rank {
+            font-weight: bold;
+            color: #DC143C;
+            font-size: 1.2em;
+        }
+
+        .leaderboard-btn-container {
+            display: flex;
+            gap: 15px;
+            justify-content: center;
+        }
+
+        .leaderboard-btn {
+            padding: 12px 30px;
+            font-size: 1em;
+            border: none;
+            border-radius: 10px;
+            cursor: pointer;
+            font-weight: 600;
+            transition: all 0.3s ease;
+        }
+
+        .leaderboard-btn.play {
+            background: #00A651;
+            color: white;
+        }
+
+        .leaderboard-btn.play:hover {
+            background: #008a3f;
+            transform: translateY(-2px);
+        }
+
+        .leaderboard-btn.clear {
+            background: #6c757d;
+            color: white;
+        }
+
+        .leaderboard-btn.clear:hover {
+            background: #5a6268;
+            transform: translateY(-2px);
         }
 
         @media (max-width: 600px) {
@@ -234,18 +894,120 @@
                 font-size: 2em;
             }
 
-            .current-letter {
-                font-size: 2em;
-            }
-
             .question {
                 font-size: 1em;
+            }
+
+            .question-modal {
+                padding: 30px;
+            }
+
+            .question-modal .modal-question {
+                font-size: 1.3em;
+            }
+
+            .begin-game-content {
+                padding: 30px;
+                margin: 20px;
+            }
+
+            .begin-game-content h2 {
+                font-size: 1.8em;
+            }
+
+            .begin-game-btn.start {
+                padding: 15px 30px;
+                font-size: 1em;
+            }
+
+            .difficulty-display {
+                font-size: 1em;
+            }
+
+            .begin-game-button-container {
+                flex-direction: column;
+            }
+
+            .begin-game-btn.start {
+                max-width: 100%;
+            }
+
+            .leaderboard-content {
+                padding: 30px;
+            }
+
+            .leaderboard-table th, .leaderboard-table td {
+                padding: 8px;
+                font-size: 0.9em;
+            }
+
+            .small-leaderboard-table th, .small-leaderboard-table td {
+                padding: 8px;
+                font-size: 0.85em;
             }
         }
     </style>
 </head>
 <body>
+    <!-- Difficulty Selection Modal -->
+    <div class="difficulty-modal show" id="difficultyModal">
+        <div class="difficulty-content">
+            <h2>Black History Bingo</h2>
+            <p style="margin-bottom: 30px; color: #333;">Enter your name and choose your difficulty:</p>
+            <input type="text" id="playerName" placeholder="Enter your name" style="width: 100%; padding: 12px; font-size: 1.1em; border: 2px solid #FFD700; border-radius: 10px; margin-bottom: 25px; box-sizing: border-box;">
+            <p style="font-size: 0.95em; color: #666; margin-bottom: 20px;">How many seconds do you have to answer each question?</p>
+            <div class="difficulty-buttons">
+                <button class="difficulty-btn easy" onclick="startGame(10)">Easy - 10 Seconds</button>
+                <button class="difficulty-btn hard" onclick="startGame(5)">Hard - 5 Seconds</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Begin Game Modal (Transition Screen) -->
+    <div class="begin-game-modal" id="beginGameModal">
+        <div class="begin-game-content">
+            <h2>Ready to Play?</h2>
+            <div class="difficulty-display" id="difficultyDisplay">
+                Loading settings...
+            </div>
+
+            <div class="begin-game-leaderboard">
+                <h3>📊 Recent Games</h3>
+                <table class="small-leaderboard-table" id="beginGameLeaderboardTable">
+                    <thead>
+                        <tr>
+                            <th>Player</th>
+                            <th>Difficulty</th>
+                            <th>Score</th>
+                        </tr>
+                    </thead>
+                    <tbody id="beginGameLeaderboardBody">
+                        <tr><td colspan="3" class="no-games-message">No previous games yet. Be the first!</td></tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <div class="begin-game-button-container">
+                <button class="begin-game-btn back" onclick="goBackToSettings()">← Back</button>
+                <button class="begin-game-btn start" onclick="beginGameStart()">Begin Game →</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Question Overlay -->
+    <div class="question-overlay" id="questionOverlay">
+        <div class="question-modal">
+            <div class="modal-letter" id="modalLetter">B</div>
+            <div class="modal-question" id="modalQuestion">Loading question...</div>
+            <div class="modal-countdown" id="modalCountdown">3</div>
+        </div>
+    </div>
+
     <div class="container">
+        <div class="hero-carousel">
+            <div class="hero-image" id="heroImage"></div>
+        </div>
+
         <div class="header">
             <div class="title">
                 <span class="title-word">B</span><span class="title-word">L</span><span class="title-word">A</span><span class="title-word">C</span><span class="title-word">K</span>
@@ -257,131 +1019,579 @@
             Answer the questions correctly and mark off squares on your bingo card. Get five in a row (horizontally, vertically, or diagonally) to win!
         </div>
 
-        <div class="current-letter" id="currentLetter">B</div>
-
         <div class="question-area">
             <div class="question" id="question">Loading first question...</div>
+            <div id="skipCounter" style="text-align: center; font-size: 0.9em; color: #ccc; margin-top: 10px;">
+                Skips remaining: <span id="skipsRemaining">3</span>/3
+            </div>
+            <div class="countdown-display" id="countdownDisplay" style="display: none;">
+                Time remaining: <span id="countdownTimer">10</span>s
+            </div>
+            <div id="feedbackDisplay" style="display:none; margin-top: 15px; padding: 15px; border-radius: 10px; border-left: 5px solid #28a745;">
+                <strong id="feedbackText" style="font-size: 1.1em;"></strong>
+            </div>
             <div class="answer-buttons">
-                <button class="btn-yes" onclick="markSquareCorrect()">I Know This!</button>
-                <button class="btn-next" onclick="nextQuestion()">Next Question</button>
+                <button class="btn-reset" id="skipBtn" onclick="skipQuestion()">Skip Question</button>
+                <button class="btn-next" id="nextBtn" onclick="nextQuestion()" disabled>Next Question</button>
             </div>
         </div>
 
         <div class="status" id="status"></div>
 
         <div class="bingo-grid-container">
+            <div class="bingo-headers">
+                <div class="bingo-header-letter">B</div>
+                <div class="bingo-header-letter">L</div>
+                <div class="bingo-header-letter">A</div>
+                <div class="bingo-header-letter">C</div>
+                <div class="bingo-header-letter">K</div>
+            </div>
             <div class="bingo-grid" id="bingoCard"></div>
         </div>
 
         <div class="controls">
-            <button class="btn-reset" onclick="resetGame()">New Game</button>
+            <button class="btn-reset" id="pauseBtn" onclick="togglePause()" style="display:none;">⏸️ Pause</button>
+            <button class="btn-reset" id="soundBtn" onclick="toggleSound()" style="display:none;">🔊 Sound On</button>
+            <button class="btn-reset" id="themeBtn" onclick="toggleTheme()" style="display:none;">🌙 Theme</button>
+            <button class="btn-reset" id="statsBtn" onclick="showStatistics()" style="display:none;">📊 Stats</button>
+            <button class="btn-reset" id="printCertBtn" onclick="printCertificate()" style="display:none;">🖨️ Print Cert</button>
+            <button class="btn-reset" id="newGameBtn" onclick="resetGame()" style="display:none;">New Game</button>
+            <button class="btn-reset" id="leaderboardBtn" onclick="viewLeaderboard()" style="display:none;">View Leaderboard</button>
+        </div>
+    </div>
+
+    <!-- Championship Certificate -->
+    <div class="certificate-modal" id="certificateModal">
+        <div class="certificate">
+            <div class="certificate-header">🏆 Certificate of Achievement 🏆</div>
+            <div class="certificate-subtitle">Black History Month Bingo</div>
+            <div class="certificate-line"></div>
+            <div class="certificate-text">This certificate is proudly presented to</div>
+            <div class="certificate-player-name" id="certificateName">Champion</div>
+            <div class="certificate-text">for demonstrating exceptional knowledge of Black History<br>and being crowned the<br><strong>ULTIMATE CHAMPION</strong><br>of the Black Bingo Competition</div>
+            <div class="certificate-line"></div>
+
+            <!-- Game Stats on Certificate -->
+            <div class="certificate-stats" id="certificateStats">
+                <div class="certificate-stat-item">
+                    <div class="certificate-stat-label">⏱️ Time</div>
+                    <div class="certificate-stat-value" id="certTime">--</div>
+                </div>
+                <div class="certificate-stat-item">
+                    <div class="certificate-stat-label">🎯 Accuracy</div>
+                    <div class="certificate-stat-value" id="certAccuracy">--</div>
+                </div>
+                <div class="certificate-stat-item">
+                    <div class="certificate-stat-label">⚡ Difficulty</div>
+                    <div class="certificate-stat-value" id="certDifficulty">--</div>
+                </div>
+                <div class="certificate-stat-item">
+                    <div class="certificate-stat-label">🔥 Streak</div>
+                    <div class="certificate-stat-value" id="certStreak">--</div>
+                </div>
+            </div>
+
+            <div class="certificate-footer">
+                <p>🌍 Celebrating the rich history and achievements of Black Americans 🌍</p>
+                <p id="certificateDate"></p>
+            </div>
+            <div class="certificate-buttons">
+                <button class="certificate-btn play-again" onclick="closeCertificateAndReset()">Play Again</button>
+                <button class="certificate-btn leaderboard" onclick="closeCertificateAndViewLeaderboard()">View Leaderboard</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Leaderboard Modal -->
+    <div class="leaderboard-modal" id="leaderboardModal">
+        <div class="leaderboard-content">
+            <h2>🏆 Leaderboard</h2>
+            <table class="leaderboard-table" id="leaderboardTable">
+                <thead>
+                    <tr>
+                        <th>Rank</th>
+                        <th>Player</th>
+                        <th>Difficulty</th>
+                        <th>Score</th>
+                    </tr>
+                </thead>
+                <tbody id="leaderboardBody">
+                    <tr><td colspan="4" style="text-align: center; color: #999;">No games yet. Play your first game!</td></tr>
+                </tbody>
+            </table>
+            <div class="leaderboard-btn-container">
+                <button class="leaderboard-btn play" onclick="closeLeaderboard()">Play</button>
+                <button class="leaderboard-btn clear" onclick="clearLeaderboard()">Clear History</button>
+            </div>
         </div>
     </div>
 
     <script>
-        const questions = [
-            // Traditional/Classic Questions
-            { question: "Who was the first African American president of the United States?", answer: "Barack Obama", column: 0 },
-            { question: "What year was the Civil Rights Act signed into law?", answer: "1964", column: 1 },
-            { question: "Who delivered the 'I Have a Dream' speech?", answer: "Martin Luther King Jr.", column: 2 },
-            { question: "What was the first HBCU (Historically Black College/University) in the United States?", answer: "Howard University", column: 3 },
-            { question: "Who was the first African American to receive a Nobel Peace Prize?", answer: "Martin Luther King Jr.", column: 4 },
-            { question: "What Supreme Court case ended 'separate but equal'?", answer: "Brown v. Board of Education", column: 0 },
-            { question: "Who was the civil rights activist known as the 'Mother of the Civil Rights Movement'?", answer: "Rosa Parks", column: 1 },
-            { question: "What year did the Voting Rights Act pass?", answer: "1965", column: 2 },
-            { question: "Who was the first African American Supreme Court Justice?", answer: "Thurgood Marshall", column: 3 },
-            { question: "Which civil rights leader was assassinated in Memphis in 1968?", answer: "Martin Luther King Jr.", column: 4 },
-            { question: "What was the primary goal of the sit-in movement?", answer: "Desegregate lunch counters", column: 0 },
-            { question: "Who founded the Nation of Islam?", answer: "W. D. Fard Muhammad", column: 1 },
-            { question: "What was Juneteenth originally celebrating?", answer: "End of slavery in Texas/Emancipation", column: 2 },
-            { question: "Who was Harriet Tubman and what did she do?", answer: "Conductor of the Underground Railroad", column: 3 },
-            { question: "What famous speech did Frederick Douglass give in 1852?", answer: "What to the Slave is the 4th of July", column: 4 },
-            { question: "Who was the first African American woman to win an Olympic gold medal?", answer: "Alice Coachman", column: 0 },
-            { question: "What was the Harlem Renaissance?", answer: "Cultural and artistic movement of African Americans", column: 1 },
-            { question: "Who wrote 'I Know Why the Caged Bird Sings'?", answer: "Maya Angelou", column: 2 },
-            { question: "What civil rights organization was founded by W.E.B. Du Bois?", answer: "NAACP", column: 3 },
-            { question: "Who was the first African American to break the color barrier in Major League Baseball?", answer: "Jackie Robinson", column: 4 },
+        // ============================================
+        // SOUND EFFECTS (Web Audio API)
+        // ============================================
+        class SoundManager {
+            constructor() {
+                this.audioContext = new (window.AudioContext || window.webkitAudioContext)();
+                this.isMuted = localStorage.getItem('blackBingoMuted') === 'true';
+            }
 
-            // Modern Black History Questions
-            { question: "In what year did the Black Lives Matter movement gain widespread attention after Ferguson?", answer: "2014", column: 0 },
-            { question: "Who was the first African American Vice President of the United States?", answer: "Kamala Harris", column: 1 },
-            { question: "What Netflix series created by Ava DuVernay dramatized the 1989 Central Park case?", answer: "When They See Us", column: 2 },
-            { question: "Which Black filmmaker won Best Picture at the 2021 Oscars for 'Nomadland'?", answer: "Chloé Zhao", column: 3 },
-            { question: "What award did Beyoncé win for 'Black is King' at the 2021 Grammy Awards?", answer: "Best Music Video", column: 4 },
-            { question: "In what year did Juneteenth become a federal holiday?", answer: "2021", column: 0 },
-            { question: "Who is the first Black woman to serve on the U.S. Supreme Court?", answer: "Ketanji Brown Jackson", column: 1 },
-            { question: "Which Black female pilot became the first to command a commercial airline flight?", answer: "Captain Cherise Carey", column: 2 },
-            { question: "What 2020 documentary about Breonna Taylor did Oprah produce?", answer: "Breonna Taylor: The Tragedy in Apartment 4B", column: 3 },
-            { question: "Who became the CEO of Amazon in 2021?", answer: "Andy Jassy", column: 4 },
-            { question: "What is the name of the lawsuit challenging affirmative action that was decided in 2023?", answer: "Students for Fair Admissions v. Harvard", column: 0 },
-            { question: "Which Black author won the 2023 Pulitzer Prize for Fiction for 'The Woman in Me'?", answer: "Sheryl Crow (or check - this may not be accurate)", column: 1 },
-            { question: "What YouTube creator became the first Black woman billionaire (self-made)?", answer: "Rihanna", column: 2 },
-            { question: "Who is the second African American president of Harvard University?", answer: "Claudine Gay", column: 3 },
-            { question: "What 2023 film directed by Ryan Coogler broke box office records?", answer: "Black Panther: Wakanda Forever", column: 4 },
-            { question: "Which Black British author won the Booker Prize for 'The Space Between Us'?", answer: "Various authors", column: 0 },
-            { question: "What racial justice organization was founded in response to police brutality?", answer: "Black Lives Matter", column: 1 },
-            { question: "Who became the first African American Chief Diversity Officer of a major tech company?", answer: "Various leaders", column: 2 },
-            { question: "What year did Roe v. Wade get overturned, affecting Black women's access to healthcare?", answer: "2022", column: 3 },
-            { question: "Which Black filmmaker won the Palme d'Or at Cannes?", answer: "Various filmmakers", column: 4 }
+            playCorrect() {
+                if (this.isMuted) return;
+                this.playTone(523.25, 0.1); // C5
+            }
+
+            playWrong() {
+                if (this.isMuted) return;
+                this.playTone(261.63, 0.2); // C4
+            }
+
+            playWin() {
+                if (this.isMuted) return;
+                this.playTone(523.25, 0.1);
+                setTimeout(() => this.playTone(659.25, 0.1), 100);
+                setTimeout(() => this.playTone(783.99, 0.2), 200);
+            }
+
+            playTimeout() {
+                if (this.isMuted) return;
+                this.playTone(349.23, 0.3); // F4
+            }
+
+            playTone(frequency, duration) {
+                const osc = this.audioContext.createOscillator();
+                const gain = this.audioContext.createGain();
+                osc.connect(gain);
+                gain.connect(this.audioContext.destination);
+                osc.frequency.value = frequency;
+                gain.gain.setValueAtTime(0.3, this.audioContext.currentTime);
+                gain.gain.exponentialRampToValueAtTime(0.01, this.audioContext.currentTime + duration);
+                osc.start(this.audioContext.currentTime);
+                osc.stop(this.audioContext.currentTime + duration);
+            }
+
+            toggleMute() {
+                this.isMuted = !this.isMuted;
+                localStorage.setItem('blackBingoMuted', this.isMuted);
+                return this.isMuted;
+            }
+        }
+
+        const soundManager = new SoundManager();
+
+        const heroImages = [
+            { name: "Martin Luther King Jr.", emoji: "👨🏾‍🏫" },
+            { name: "Rosa Parks", emoji: "👩🏾" },
+            { name: "Malcolm X", emoji: "👨🏾" },
+            { name: "Maya Angelou", emoji: "✍️" },
+            { name: "Harriet Tubman", emoji: "🦸🏾‍♀️" },
+            { name: "Frederick Douglass", emoji: "📚" },
+            { name: "Thurgood Marshall", emoji: "⚖️" },
+            { name: "Jackie Robinson", emoji: "⚾" },
+            { name: "Oprah Winfrey", emoji: "👩🏾‍💼" },
+            { name: "Barack Obama", emoji: "👨🏾‍💼" },
+            { name: "Kamala Harris", emoji: "👩🏾‍⚖️" },
+            { name: "Beyoncé", emoji: "🎤" }
         ];
 
-        let currentQuestionIndex = 0;
+        // ============================================
+        // ACHIEVEMENTS SYSTEM
+        // ============================================
+        const achievements = {
+            perfect_game: { name: "🎯 Perfect Game", description: "Win without any wrong answers", unlocked: false },
+            speed_demon: { name: "⚡ Speed Demon", description: "Win on Hard mode in under 60 seconds", unlocked: false },
+            knowledge_master: { name: "👑 Knowledge Master", description: "Win 5 games on Hard mode", unlocked: false },
+            historian: { name: "📚 Historian", description: "Win with 100% accuracy on Easy mode", unlocked: false },
+            comeback_king: { name: "🔄 Comeback King", description: "Use all 3 skips and still win", unlocked: false },
+            no_skip_warrior: { name: "⚔️ No Skip Warrior", description: "Win without using any skips", unlocked: false },
+            time_traveler: { name: "⏰ Time Traveler", description: "Learn about 10 different historical figures", unlocked: false },
+            collector: { name: "🏅 Collector", description: "Unlock 5 achievements", unlocked: false }
+        };
+
+        const questions = [
+            // Traditional/Classic Questions (30)
+            { question: "Who was the first African American president of the United States?", answer: "Barack Obama", fact: "Elected in 2008, serving until 2017. His presidency was a historic milestone in American history." },
+            { question: "What year was the Civil Rights Act signed into law?", answer: "1964" },
+            { question: "Who delivered the 'I Have a Dream' speech?", answer: "Martin Luther King Jr." },
+            { question: "What was the first HBCU (Historically Black College/University) in the United States?", answer: "Howard University" },
+            { question: "Who was the first African American to receive a Nobel Peace Prize?", answer: "Martin Luther King Jr." },
+            { question: "What Supreme Court case ended 'separate but equal'?", answer: "Brown v. Board of Education" },
+            { question: "Who was the civil rights activist known as the 'Mother of the Civil Rights Movement'?", answer: "Rosa Parks" },
+            { question: "What year did the Voting Rights Act pass?", answer: "1965" },
+            { question: "Who was the first African American Supreme Court Justice?", answer: "Thurgood Marshall" },
+            { question: "Which civil rights leader was assassinated in Memphis in 1968?", answer: "Martin Luther King Jr." },
+            { question: "What was the primary goal of the sit-in movement?", answer: "Desegregate lunch counters" },
+            { question: "Who founded the Nation of Islam?", answer: "W. D. Fard Muhammad" },
+            { question: "What was Juneteenth originally celebrating?", answer: "End of slavery in Texas/Emancipation" },
+            { question: "Who was Harriet Tubman and what did she do?", answer: "Conductor of the Underground Railroad" },
+            { question: "What famous speech did Frederick Douglass give in 1852?", answer: "What to the Slave is the 4th of July" },
+            { question: "Who was the first African American woman to win an Olympic gold medal?", answer: "Alice Coachman" },
+            { question: "What was the Harlem Renaissance?", answer: "Cultural and artistic movement of African Americans" },
+            { question: "Who wrote 'I Know Why the Caged Bird Sings'?", answer: "Maya Angelou" },
+            { question: "What civil rights organization was founded by W.E.B. Du Bois?", answer: "NAACP" },
+            { question: "Who was the first African American to break the color barrier in Major League Baseball?", answer: "Jackie Robinson" },
+            { question: "What was the Great Migration?", answer: "Movement of African Americans from South to North" },
+            { question: "Who wrote 'The Souls of Black Folk'?", answer: "W.E.B. Du Bois" },
+            { question: "What year did slavery officially end in the United States?", answer: "1865" },
+            { question: "Who was Booker T. Washington and what did he do?", answer: "Educator and founder of Tuskegee Institute" },
+            { question: "What was the Black Panther Party's main goal?", answer: "Self-defense and civil rights advocacy" },
+            { question: "Who was Marcus Garvey?", answer: "Pan-Africanism advocate and UNIA founder" },
+            { question: "What was the Montgomery Bus Boycott?", answer: "Civil rights protest against segregated bus system" },
+            { question: "Who performed at the March on Washington in 1963?", answer: "Marian Anderson (and others)" },
+            { question: "What was the Dred Scott decision about?", answer: "Denied citizenship to enslaved and formerly enslaved people" },
+            { question: "Who was Paul Robeson?", answer: "Singer, actor, and civil rights activist" },
+
+            // Modern Black History Questions (30)
+            { question: "In what year did the Black Lives Matter movement gain widespread attention after Ferguson?", answer: "2014" },
+            { question: "Who was the first African American Vice President of the United States?", answer: "Kamala Harris" },
+            { question: "What Netflix series created by Ava DuVernay dramatized the 1989 Central Park case?", answer: "When They See Us" },
+            { question: "Which Black filmmaker won Best Picture at the 2021 Oscars?", answer: "Chloé Zhao for Nomadland" },
+            { question: "What award did Beyoncé win for 'Black is King' at the 2021 Grammy Awards?", answer: "Best Music Video" },
+            { question: "In what year did Juneteenth become a federal holiday?", answer: "2021" },
+            { question: "Who is the first Black woman to serve on the U.S. Supreme Court?", answer: "Ketanji Brown Jackson" },
+            { question: "Who founded Black Lives Matter?", answer: "Alicia Garza, Patrisse Cullors, and Opal Tometi" },
+            { question: "What year was the film 'Black Panther' released?", answer: "2018" },
+            { question: "Who is Spike Lee and what is he known for?", answer: "Filmmaker known for socially conscious films" },
+            { question: "What is the name of the lawsuit challenging affirmative action decided in 2023?", answer: "Students for Fair Admissions v. Harvard" },
+            { question: "Who became the first Black CEO of a Fortune 500 company in 2021?", answer: "Lerner Store/multiple" },
+            { question: "What does BLM stand for?", answer: "Black Lives Matter" },
+            { question: "Who is Rihanna and what is she known for?", answer: "Singer, actress, and billionaire entrepreneur" },
+            { question: "Who is the second African American president of Harvard University?", answer: "Claudine Gay" },
+            { question: "What 2023 film directed by Ryan Coogler broke box office records?", answer: "Black Panther: Wakanda Forever" },
+            { question: "Who is Serena Williams known for?", answer: "Being a legendary tennis champion" },
+            { question: "What year was the 1619 Project published?", answer: "2019" },
+            { question: "Who is Ta-Nehisi Coates and what is he known for?", answer: "Author and journalist focused on race in America" },
+            { question: "What is Critical Race Theory?", answer: "Academic framework examining race and law" },
+            { question: "Who is Michelle Obama?", answer: "Former First Lady of the United States" },
+            { question: "What year did Elon Musk become CEO of Twitter?", answer: "2022" },
+            { question: "Who is LeBron James known for?", answer: "Being a legendary basketball player and activist" },
+            { question: "What is the importance of the Tulsa Race Massacre?", answer: "One of worst racial violence incidents in US history" },
+            { question: "Who is Stacey Abrams known for?", answer: "Political leader and voting rights activist" },
+            { question: "What year did George Floyd die?", answer: "2020" },
+            { question: "Who is Breonna Taylor and why is she remembered?", answer: "Killed in police raid; sparked protests" },
+            { question: "What is the CROWN Act about?", answer: "Protecting natural hair discrimination" },
+            { question: "Who is Amanda Gorman?", answer: "Poet and activist" },
+            { question: "What year did the first Black American win an Oscar for Best Actor?", answer: "1965 - Sidney Poitier" }
+        ];
+
         let bingoCard = [];
         let markedSquares = {};
+        let wrongAnswers = {};
         const letters = ['B', 'L', 'A', 'C', 'K'];
-        let currentColumnIndex = 0;
+        let currentQuestionKey = null;
+        let questionAnswered = false;
+        let askedQuestions = new Set();
+        let currentHeroIndex = 0;
+        let skipsRemaining = 3;
+        let timeLimit = 10;
+        let countdownInterval = null;
+        let winningSquares = new Set();
+        let playerName = '';
+        let gameStarted = false;
+        let gameMode = 'normal';
+        let isPaused = false;
+        let pausedTimeRemaining = 0;
+        let gameStartTime = 0;
+        let wrongAnswerCount = 0;
+        let perfectGame = true;
+        let skipsUsed = 0;
+
+        // Statistics
+        let stats = {
+            totalGames: 0,
+            wins: 0,
+            losses: 0,
+            perfectGames: 0,
+            bestTime: Infinity,
+            currentStreak: 0,
+            bestStreak: 0,
+            totalAnswered: 0,
+            correctAnswers: 0
+        };
+
+        function loadStats() {
+            const saved = localStorage.getItem('blackBingoStats');
+            if (saved) stats = JSON.parse(saved);
+        }
+
+        function saveStats() {
+            localStorage.setItem('blackBingoStats', JSON.stringify(stats));
+        }
+
+        loadStats();
+
+        function shuffleArray(array) {
+            const shuffled = [...array];
+            for (let i = shuffled.length - 1; i > 0; i--) {
+                const j = Math.floor(Math.random() * (i + 1));
+                [shuffled[i], shuffled[j]] = [shuffled[j], shuffled[i]];
+            }
+            return shuffled;
+        }
 
         function initializeGame() {
-            // Create a 5x5 bingo card with questions
+            // Create a 5x5 bingo card with RANDOMIZED questions from throughout the pool
             bingoCard = [];
             markedSquares = {};
+            wrongAnswers = {};
+            askedQuestions = new Set();
+            winningSquares = new Set();
 
+            // Shuffle all questions and pick 24 random ones (25 - 1 for free space)
+            const shuffledQuestions = shuffleArray(questions);
+            const selectedQuestions = shuffledQuestions.slice(0, 24);
+
+            let questionIndex = 0;
             for (let col = 0; col < 5; col++) {
                 bingoCard[col] = [];
-                const columnQuestions = questions.filter(q => q.column === col);
-
-                // Shuffle questions for this column
-                const shuffled = columnQuestions.sort(() => 0.5 - Math.random());
-
                 for (let row = 0; row < 5; row++) {
-                    bingoCard[col][row] = shuffled[row % shuffled.length];
-                    markedSquares[`${col}-${row}`] = false;
+                    // Center square is FREE space
+                    if (col === 2 && row === 2) {
+                        bingoCard[col][row] = { question: "FREE", answer: "FREE" };
+                        markedSquares[`${col}-${row}`] = true; // Automatically marked
+                        wrongAnswers[`${col}-${row}`] = false;
+                    } else {
+                        bingoCard[col][row] = selectedQuestions[questionIndex];
+                        markedSquares[`${col}-${row}`] = false;
+                        wrongAnswers[`${col}-${row}`] = false;
+                        questionIndex++;
+                    }
                 }
             }
 
-            currentQuestionIndex = 0;
-            currentColumnIndex = 0;
-            displayQuestion();
+            questionAnswered = false;
+            skipsRemaining = 3;
+            updateSkipCounter();
+            pickRandomQuestion();
             renderBingoCard();
+            hideFeedback();
         }
 
-        function displayQuestion() {
-            if (currentColumnIndex >= 5) {
-                currentColumnIndex = 0;
+        function updateSkipCounter() {
+            document.getElementById('skipsRemaining').textContent = skipsRemaining;
+        }
+
+        function startGame(seconds) {
+            const nameInput = document.getElementById('playerName').value.trim();
+            if (!nameInput) {
+                alert('Please enter your name to play!');
+                return;
             }
 
-            const question = bingoCard[currentColumnIndex][currentQuestionIndex % 5];
-            document.getElementById('question').textContent = question.question;
-            document.getElementById('currentLetter').textContent = letters[currentColumnIndex];
+            playerName = nameInput;
+            timeLimit = seconds;
+
+            // Show Begin Game modal instead of starting immediately
+            document.getElementById('difficultyModal').classList.remove('show');
+            showBeginGameScreen(seconds);
         }
 
-        function markSquareCorrect() {
-            const key = `${currentColumnIndex}-${currentQuestionIndex % 5}`;
-            markedSquares[key] = true;
-            renderBingoCard();
-            checkForBingo();
+        function showBeginGameScreen(seconds) {
+            // Display difficulty info
+            const difficultyText = seconds === 10 ? '🟢 Easy Mode - 10 Seconds Per Question' : '🔴 Hard Mode - 5 Seconds Per Question';
+            const welcomeText = `Welcome, <strong>${playerName}</strong>!<br><br>${difficultyText}`;
+            document.getElementById('difficultyDisplay').innerHTML = welcomeText;
+
+            // Populate leaderboard preview
+            populateBeginGameLeaderboard();
+
+            // Show the Begin Game modal
+            document.getElementById('beginGameModal').classList.add('show');
+        }
+
+        function populateBeginGameLeaderboard() {
+            const leaderboard = JSON.parse(localStorage.getItem('blackBingoLeaderboard')) || [];
+            const tbody = document.getElementById('beginGameLeaderboardBody');
+
+            if (leaderboard.length === 0) {
+                tbody.innerHTML = '<tr><td colspan="3" class="no-games-message">No previous games yet. Be the first!</td></tr>';
+            } else {
+                // Show last 3 games
+                const recentGames = leaderboard.slice(-3).reverse();
+                tbody.innerHTML = recentGames.map((entry) => `
+                    <tr>
+                        <td><strong>${entry.playerName}</strong></td>
+                        <td>${entry.difficulty}</td>
+                        <td>${entry.score}/25 ${entry.won ? '🏆' : ''}</td>
+                    </tr>
+                `).join('');
+            }
+        }
+
+        function beginGameStart() {
+            // Actually start the game now
+            gameStarted = true;
+            gameStartTime = Date.now();
+            wrongAnswerCount = 0;
+            perfectGame = true;
+            skipsUsed = 0;
+
+            // Hide Begin Game modal
+            document.getElementById('beginGameModal').classList.remove('show');
+
+            // Show control buttons during gameplay
+            document.getElementById('pauseBtn').style.display = 'inline-block';
+            document.getElementById('soundBtn').style.display = 'inline-block';
+            document.getElementById('themeBtn').style.display = 'inline-block';
+            document.getElementById('statsBtn').style.display = 'inline-block';
+            document.getElementById('newGameBtn').style.display = 'inline-block';
+            document.getElementById('leaderboardBtn').style.display = 'inline-block';
+
+            // Initialize the game
+            initializeGame();
+        }
+
+        function goBackToSettings() {
+            document.getElementById('beginGameModal').classList.remove('show');
+            document.getElementById('difficultyModal').classList.add('show');
+        }
+
+        function createConfetti() {
+            const colors = ['red', 'green', 'gold'];
+            for (let i = 0; i < 50; i++) {
+                const confetti = document.createElement('div');
+                confetti.className = `confetti ${colors[Math.floor(Math.random() * colors.length)]}`;
+                confetti.style.left = Math.random() * window.innerWidth + 'px';
+                confetti.style.top = '-10px';
+                confetti.style.delay = Math.random() * 0.5 + 's';
+                document.body.appendChild(confetti);
+
+                setTimeout(() => confetti.remove(), 3500);
+            }
+        }
+
+        function showQuestionOverlay() {
+            const [col, row] = currentQuestionKey.split('-').map(Number);
+            const question = bingoCard[col][row];
+
+            document.getElementById('modalLetter').textContent = letters[col];
+            document.getElementById('modalQuestion').textContent = question.question;
+            document.getElementById('questionOverlay').classList.add('show');
+            document.body.classList.add('overlay-active');
+
+            let displayCountdown = 5;
+            document.getElementById('modalCountdown').textContent = displayCountdown;
+
+            const overlayInterval = setInterval(() => {
+                displayCountdown--;
+                if (displayCountdown >= 0) {
+                    document.getElementById('modalCountdown').textContent = displayCountdown;
+                }
+                if (displayCountdown < 0) {
+                    clearInterval(overlayInterval);
+                    document.getElementById('questionOverlay').classList.remove('show');
+                    document.body.classList.remove('overlay-active');
+                    startCountdown();
+                }
+            }, 1000);
+        }
+
+        function startCountdown() {
+            if (countdownInterval) clearInterval(countdownInterval);
+
+            let timeRemaining = timeLimit;
+            document.getElementById('countdownDisplay').style.display = 'block';
+            document.getElementById('countdownTimer').textContent = timeRemaining;
+
+            countdownInterval = setInterval(() => {
+                timeRemaining--;
+                document.getElementById('countdownTimer').textContent = timeRemaining;
+
+                if (timeRemaining <= 0) {
+                    clearInterval(countdownInterval);
+                    document.getElementById('countdownDisplay').style.display = 'none';
+
+                    // Auto-skip if no answer
+                    if (!questionAnswered) {
+                        soundManager.playTimeout();
+                        showFeedback('⏱️ Time\'s up! Skipped question.', false);
+                        skipQuestion();
+                    }
+                }
+            }, 1000);
+        }
+
+        function stopCountdown() {
+            if (countdownInterval) {
+                clearInterval(countdownInterval);
+                document.getElementById('countdownDisplay').style.display = 'none';
+            }
+        }
+
+        function skipQuestion() {
+            if (skipsRemaining <= 0) {
+                showFeedback('No skips remaining!', false);
+                return;
+            }
+
+            skipsUsed++;
+            skipsRemaining--;
+            perfectGame = false;
+            updateSkipCounter();
             nextQuestion();
         }
 
-        function nextQuestion() {
-            currentQuestionIndex++;
-            currentColumnIndex = (currentColumnIndex + 1) % 5;
+        function pickRandomQuestion() {
+            // Pick a random unanswered question (skip the free space at 2-2)
+            const unansweredKeys = Object.keys(markedSquares).filter(
+                key => !markedSquares[key] && !askedQuestions.has(key) && key !== '2-2'
+            );
+
+            if (unansweredKeys.length === 0) {
+                // All questions asked, reset the asked set and try again
+                askedQuestions.clear();
+                pickRandomQuestion();
+                return;
+            }
+
+            const randomIndex = Math.floor(Math.random() * unansweredKeys.length);
+            currentQuestionKey = unansweredKeys[randomIndex];
+            askedQuestions.add(currentQuestionKey);
             displayQuestion();
+            stopCountdown();
+            showQuestionOverlay();
+        }
+
+        function displayQuestion() {
+            const [col, row] = currentQuestionKey.split('-').map(Number);
+            const question = bingoCard[col][row];
+            document.getElementById('question').textContent = question.question;
+            // currentLetter element was removed from UI - no need to update it
+        }
+
+        function showFeedback(message, isCorrect) {
+            const feedbackDisplay = document.getElementById('feedbackDisplay');
+            const feedbackText = document.getElementById('feedbackText');
+            feedbackText.textContent = message;
+            feedbackText.style.color = isCorrect ? '#28a745' : '#c62828';
+            feedbackDisplay.style.backgroundColor = isCorrect ? '#e8f5e9' : '#ffebee';
+            feedbackDisplay.style.borderLeftColor = isCorrect ? '#28a745' : '#c62828';
+            feedbackDisplay.style.display = 'block';
+        }
+
+        function hideFeedback() {
+            document.getElementById('feedbackDisplay').style.display = 'none';
+            document.getElementById('feedbackText').textContent = '';
+        }
+
+        function nextQuestion() {
+            questionAnswered = false;
+            document.getElementById('nextBtn').disabled = true;
+            document.getElementById('skipBtn').disabled = false;
+            hideFeedback();
+            pickRandomQuestion();
+            renderBingoCard();
             updateStatus();
         }
 
         function renderBingoCard() {
             const card = document.getElementById('bingoCard');
+            if (!card) {
+                console.error('ERROR: bingo-grid element not found!');
+                return;
+            }
+
+            console.log('Rendering bingo card. bingoCard array:', bingoCard);
             card.innerHTML = '';
 
             for (let col = 0; col < 5; col++) {
@@ -389,29 +1599,85 @@
                     const square = document.createElement('div');
                     square.className = 'bingo-square';
                     const question = bingoCard[col][row];
-                    square.textContent = question.answer;
-
                     const key = `${col}-${row}`;
-                    if (markedSquares[key]) {
-                        square.classList.add('marked');
+
+                    // Check if this is the free space
+                    if (question.answer === 'FREE') {
+                        square.classList.add('free-space');
+                        square.textContent = 'FREE';
+                        square.onclick = null; // No click action for free space
+                    } else {
+                        square.textContent = question.answer;
+                        square.onclick = () => checkAnswer(key);
                     }
 
-                    square.onclick = () => toggleSquare(key);
+                    if (markedSquares[key] && question.answer !== 'FREE') {
+                        square.classList.add('marked');
+                    }
+                    if (wrongAnswers[key]) {
+                        square.classList.add('wrong-answer');
+                    }
+                    if (winningSquares.has(key)) {
+                        square.classList.add('winning');
+                    }
+
                     card.appendChild(square);
                 }
             }
+
+            console.log('Bingo card rendered. Total squares created:', card.children.length);
         }
 
-        function toggleSquare(key) {
-            markedSquares[key] = !markedSquares[key];
-            renderBingoCard();
-            checkForBingo();
+        function checkAnswer(key) {
+            if (questionAnswered) return;
+
+            const [currentCol, currentRow] = currentQuestionKey.split('-').map(Number);
+            const currentQuestion = bingoCard[currentCol][currentRow];
+            const [clickedCol, clickedRow] = key.split('-').map(Number);
+            const clickedSquare = bingoCard[clickedCol][clickedRow];
+
+            if (clickedSquare.answer === currentQuestion.answer) {
+                // Correct answer!
+                soundManager.playCorrect();
+                markedSquares[key] = true;
+                questionAnswered = true;
+                stats.correctAnswers++;
+                stats.totalAnswered++;
+                document.getElementById('skipBtn').disabled = true;
+                renderBingoCard();
+                showFeedback('✓ Correct!', true);
+                checkForBingo();
+
+                // Auto-advance after 1 second
+                setTimeout(() => {
+                    if (!document.getElementById('status').classList.contains('bingo-win')) {
+                        nextQuestion();
+                    }
+                }, 1000);
+            } else {
+                // Wrong answer - show the correct answer and auto-advance
+                soundManager.playWrong();
+                wrongAnswers[key] = true;
+                wrongAnswerCount++;
+                perfectGame = false;
+                stats.totalAnswered++;
+                document.getElementById('skipBtn').disabled = true;
+                renderBingoCard();
+                showFeedback('✗ Not quite. The correct answer is: ' + currentQuestion.answer, false);
+
+                // Auto-advance after 2 seconds so they see the right answer
+                setTimeout(() => {
+                    questionAnswered = true; // Prevent more clicks
+                    nextQuestion();
+                }, 2000);
+            }
         }
 
         function checkForBingo() {
             // Check rows
             for (let row = 0; row < 5; row++) {
                 if (checkRow(row)) {
+                    highlightWinningRow(row);
                     announceWin();
                     return;
                 }
@@ -420,16 +1686,51 @@
             // Check columns
             for (let col = 0; col < 5; col++) {
                 if (checkColumn(col)) {
+                    highlightWinningColumn(col);
                     announceWin();
                     return;
                 }
             }
 
             // Check diagonals
-            if (checkDiagonal1() || checkDiagonal2()) {
+            if (checkDiagonal1()) {
+                highlightWinningDiagonal1();
                 announceWin();
                 return;
             }
+            if (checkDiagonal2()) {
+                highlightWinningDiagonal2();
+                announceWin();
+                return;
+            }
+        }
+
+        function highlightWinningRow(row) {
+            for (let col = 0; col < 5; col++) {
+                winningSquares.add(`${col}-${row}`);
+            }
+            renderBingoCard();
+        }
+
+        function highlightWinningColumn(col) {
+            for (let row = 0; row < 5; row++) {
+                winningSquares.add(`${col}-${row}`);
+            }
+            renderBingoCard();
+        }
+
+        function highlightWinningDiagonal1() {
+            for (let i = 0; i < 5; i++) {
+                winningSquares.add(`${i}-${i}`);
+            }
+            renderBingoCard();
+        }
+
+        function highlightWinningDiagonal2() {
+            for (let i = 0; i < 5; i++) {
+                winningSquares.add(`${i}-${4 - i}`);
+            }
+            renderBingoCard();
         }
 
         function checkRow(row) {
@@ -461,9 +1762,72 @@
         }
 
         function announceWin() {
+            stopCountdown();
+            soundManager.playWin();
+            createConfetti();
+            saveGameResult(true);
+
+            // Update statistics
+            const gameTime = (Date.now() - gameStartTime) / 1000;
+            stats.totalGames++;
+            stats.wins++;
+            stats.currentStreak++;
+            if (stats.currentStreak > stats.bestStreak) {
+                stats.bestStreak = stats.currentStreak;
+            }
+            if (gameTime < stats.bestTime) {
+                stats.bestTime = gameTime;
+            }
+            if (wrongAnswerCount === 0) {
+                stats.perfectGames++;
+            }
+            saveStats();
+
+            checkAchievements(true);
+
             const status = document.getElementById('status');
             status.className = 'status bingo-win';
-            status.textContent = '🎉 BINGO! You won! 🎉';
+            status.textContent = '🎉 BINGO! You won! 🎉 ' + playerName + ' is a champion!';
+
+            // Show certificate after a brief delay
+            setTimeout(() => {
+                showCertificate();
+            }, 2000);
+        }
+
+        function showCertificate() {
+            document.getElementById('certificateName').textContent = playerName;
+            document.getElementById('certificateDate').textContent = new Date().toLocaleDateString('en-US', {
+                weekday: 'long',
+                year: 'numeric',
+                month: 'long',
+                day: 'numeric'
+            });
+
+            // Calculate and display stats
+            const gameTime = (Date.now() - gameStartTime) / 1000;
+            const difficultyText = timeLimit === 10 ? 'Easy' : 'Hard';
+            const correctAnswers = Object.values(markedSquares).filter(m => m).length - 1; // Minus free space
+            const totalQuestions = 24; // 25 minus free space
+            const accuracy = ((correctAnswers / totalQuestions) * 100).toFixed(0);
+
+            document.getElementById('certTime').textContent = gameTime.toFixed(1) + 's';
+            document.getElementById('certAccuracy').textContent = accuracy + '%';
+            document.getElementById('certDifficulty').textContent = difficultyText;
+            document.getElementById('certStreak').textContent = stats.currentStreak;
+
+            // Show print certificate button in the certificate modal buttons section
+            document.getElementById('certificateModal').classList.add('show');
+        }
+
+        function closeCertificateAndReset() {
+            document.getElementById('certificateModal').classList.remove('show');
+            resetGame();
+        }
+
+        function closeCertificateAndViewLeaderboard() {
+            document.getElementById('certificateModal').classList.remove('show');
+            viewLeaderboard();
         }
 
         function updateStatus() {
@@ -472,14 +1836,248 @@
         }
 
         function resetGame() {
-            initializeGame();
+            stopCountdown();
+            winningSquares = new Set();
+            document.getElementById('playerName').value = '';
+
+            // Hide all gameplay control buttons
+            document.getElementById('pauseBtn').style.display = 'none';
+            document.getElementById('soundBtn').style.display = 'none';
+            document.getElementById('themeBtn').style.display = 'none';
+            document.getElementById('statsBtn').style.display = 'none';
+            document.getElementById('printCertBtn').style.display = 'none';
+            document.getElementById('newGameBtn').style.display = 'none';
+            document.getElementById('leaderboardBtn').style.display = 'none';
+
+            document.getElementById('difficultyModal').classList.add('show');
             document.getElementById('status').textContent = '';
             document.getElementById('status').className = 'status';
+            gameStarted = false;
+            isPaused = false;
+            wrongAnswerCount = 0;
+            perfectGame = true;
+            skipsUsed = 0;
         }
 
-        // Start the game
-        initializeGame();
-        updateStatus();
+        function saveGameResult(won) {
+            const difficulty = timeLimit === 10 ? 'Easy (10s)' : 'Hard (5s)';
+            const score = Object.values(markedSquares).filter(m => m).length;
+
+            let leaderboard = JSON.parse(localStorage.getItem('blackBingoLeaderboard')) || [];
+
+            leaderboard.push({
+                playerName: playerName,
+                difficulty: difficulty,
+                score: score,
+                won: won,
+                timestamp: new Date().toLocaleString()
+            });
+
+            // Keep only last 5 games
+            if (leaderboard.length > 5) {
+                leaderboard = leaderboard.slice(-5);
+            }
+
+            localStorage.setItem('blackBingoLeaderboard', JSON.stringify(leaderboard));
+        }
+
+        function viewLeaderboard() {
+            const leaderboard = JSON.parse(localStorage.getItem('blackBingoLeaderboard')) || [];
+            const tbody = document.getElementById('leaderboardBody');
+
+            if (leaderboard.length === 0) {
+                tbody.innerHTML = '<tr><td colspan="4" style="text-align: center; color: #999;">No games yet. Play your first game!</td></tr>';
+            } else {
+                tbody.innerHTML = leaderboard.reverse().map((entry, index) => `
+                    <tr>
+                        <td class="leaderboard-rank">#${index + 1}</td>
+                        <td><strong>${entry.playerName}</strong></td>
+                        <td>${entry.difficulty}</td>
+                        <td>${entry.score}/25 ${entry.won ? '🏆' : ''}</td>
+                    </tr>
+                `).join('');
+            }
+
+            document.getElementById('leaderboardModal').classList.add('show');
+        }
+
+        function closeLeaderboard() {
+            document.getElementById('leaderboardModal').classList.remove('show');
+        }
+
+        function clearLeaderboard() {
+            if (confirm('Are you sure you want to clear all leaderboard history?')) {
+                localStorage.removeItem('blackBingoLeaderboard');
+                document.getElementById('leaderboardBody').innerHTML = '<tr><td colspan="4" style="text-align: center; color: #999;">No games yet. Play your first game!</td></tr>';
+            }
+        }
+
+        // ============================================
+        // PAUSE/RESUME
+        // ============================================
+        function togglePause() {
+            if (!gameStarted) return;
+            isPaused = !isPaused;
+            const pauseBtn = document.getElementById('pauseBtn');
+            if (isPaused) {
+                pausedTimeRemaining = parseInt(document.getElementById('countdownTimer').textContent);
+                stopCountdown();
+                pauseBtn.textContent = '▶️ Resume';
+                pauseBtn.style.background = '#00A651';
+                document.querySelector('.question-area').style.opacity = '0.5';
+            } else {
+                pauseBtn.textContent = '⏸️ Pause';
+                pauseBtn.style.background = '#6c757d';
+                document.querySelector('.question-area').style.opacity = '1';
+                startCountdown();
+            }
+        }
+
+        // ============================================
+        // SOUND TOGGLE
+        // ============================================
+        function toggleSound() {
+            const isMuted = soundManager.toggleMute();
+            const soundBtn = document.getElementById('soundBtn');
+            soundBtn.textContent = isMuted ? '🔇 Sound Off' : '🔊 Sound On';
+            soundBtn.style.background = isMuted ? '#6c757d' : '#00A651';
+        }
+
+        // ============================================
+        // ACHIEVEMENTS CHECK
+        // ============================================
+        function checkAchievements(won) {
+            if (!won) return;
+
+            const gameTime = (Date.now() - gameStartTime) / 1000;
+            const accuracy = (Object.values(markedSquares).filter(m => m).length - wrongAnswerCount) / 24;
+
+            let newAchievements = [];
+
+            if (wrongAnswerCount === 0) {
+                newAchievements.push('Perfect Game');
+            }
+            if (timeLimit === 5 && gameTime < 60) {
+                newAchievements.push('Speed Demon');
+            }
+            if (skipsUsed === 0) {
+                newAchievements.push('No Skip Warrior');
+            }
+            if (skipsUsed === 3) {
+                newAchievements.push('Comeback King');
+            }
+
+            if (newAchievements.length > 0) {
+                alert('🏆 Achievements Unlocked: ' + newAchievements.join(', '));
+            }
+        }
+
+        // ============================================
+        // PRINT CERTIFICATE
+        // ============================================
+        function printCertificate() {
+            const printWindow = window.open('', '', 'height=600,width=800');
+            const date = new Date().toLocaleDateString('en-US', {
+                weekday: 'long',
+                year: 'numeric',
+                month: 'long',
+                day: 'numeric'
+            });
+
+            const gameTime = (Date.now() - gameStartTime) / 1000;
+            const difficultyText = timeLimit === 10 ? 'Easy' : 'Hard';
+            const correctAnswers = Object.values(markedSquares).filter(m => m).length - 1;
+            const totalQuestions = 24;
+            const accuracy = ((correctAnswers / totalQuestions) * 100).toFixed(0);
+
+            const html = `
+                <html>
+                <head><title>Black Bingo Certificate</title></head>
+                <body style="text-align: center; padding: 40px; font-family: Arial, sans-serif;">
+                    <div style="border: 5px solid #DC143C; border-radius: 20px; padding: 60px; background: linear-gradient(135deg, #FFD700 0%, #FFC700 100%);">
+                        <h1 style="color: #DC143C; text-transform: uppercase; letter-spacing: 2px;">🏆 Certificate of Achievement 🏆</h1>
+                        <h2 style="color: #00A651; font-style: italic;">Black History Month Bingo</h2>
+                        <hr style="border-color: #DC143C; width: 60%;">
+                        <p style="font-size: 1.2em;">This certificate is proudly presented to</p>
+                        <h2 style="font-size: 3em; text-decoration: underline; color: #333;">${playerName}</h2>
+                        <p style="font-size: 1.2em;">for demonstrating exceptional knowledge of Black History<br>and being crowned the<strong>ULTIMATE CHAMPION</strong><br>of the Black Bingo Competition</p>
+                        <hr style="border-color: #DC143C; width: 60%;">
+
+                        <div style="margin: 30px 0; padding: 20px; background: rgba(255,255,255,0.5); border-radius: 10px;">
+                            <p style="margin: 5px;">⏱️ Time: <strong>${gameTime.toFixed(1)}s</strong></p>
+                            <p style="margin: 5px;">🎯 Accuracy: <strong>${accuracy}%</strong></p>
+                            <p style="margin: 5px;">⚡ Difficulty: <strong>${difficultyText}</strong></p>
+                            <p style="margin: 5px;">🔥 Win Streak: <strong>${stats.currentStreak}</strong></p>
+                        </div>
+
+                        <p>🌍 Celebrating the rich history and achievements of Black Americans 🌍</p>
+                        <p>${date}</p>
+                    </div>
+                </body>
+                </html>
+            `;
+
+            printWindow.document.write(html);
+            printWindow.document.close();
+            setTimeout(() => printWindow.print(), 250);
+        }
+
+        // ============================================
+        // STATISTICS DASHBOARD
+        // ============================================
+        function showStatistics() {
+            const accuracy = stats.totalAnswered > 0 ? ((stats.correctAnswers / stats.totalAnswered) * 100).toFixed(1) : 0;
+            const winRate = stats.totalGames > 0 ? ((stats.wins / stats.totalGames) * 100).toFixed(1) : 0;
+
+            alert(`📊 YOUR STATISTICS\n\n` +
+                `Total Games: ${stats.totalGames}\n` +
+                `Wins: ${stats.wins} | Losses: ${stats.losses}\n` +
+                `Win Rate: ${winRate}%\n` +
+                `Accuracy: ${accuracy}%\n` +
+                `Perfect Games: ${stats.perfectGames}\n` +
+                `Current Streak: ${stats.currentStreak}\n` +
+                `Best Streak: ${stats.bestStreak}\n` +
+                `Best Time: ${stats.bestTime === Infinity ? 'N/A' : stats.bestTime.toFixed(1) + 's'}`);
+        }
+
+        // ============================================
+        // TOGGLE THEME
+        // ============================================
+        function toggleTheme() {
+            const isDark = document.body.style.filter;
+            if (isDark) {
+                document.body.style.filter = '';
+                localStorage.setItem('blackBingoTheme', 'light');
+            } else {
+                document.body.style.filter = 'invert(1)';
+                localStorage.setItem('blackBingoTheme', 'dark');
+            }
+        }
+
+        // Load theme on startup
+        function loadTheme() {
+            const theme = localStorage.getItem('blackBingoTheme');
+            if (theme === 'dark') {
+                document.body.style.filter = 'invert(1)';
+            }
+        }
+
+        loadTheme();
+
+        // Hero carousel rotation
+        function updateHeroImage() {
+            const hero = heroImages[currentHeroIndex];
+            const heroElement = document.getElementById('heroImage');
+            heroElement.innerHTML = `<div>${hero.emoji}</div><div class="hero-name">${hero.name}</div>`;
+            currentHeroIndex = (currentHeroIndex + 1) % heroImages.length;
+        }
+
+        // Update hero image every 4 seconds
+        updateHeroImage();
+        setInterval(updateHeroImage, 4000);
+
+        // Difficulty modal is shown automatically on page load
+        // Game will start when user clicks a difficulty button
     </script>
 </body>
 </html>
